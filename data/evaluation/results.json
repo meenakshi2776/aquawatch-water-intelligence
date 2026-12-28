@@ -1,0 +1,228 @@
+{
+  "detection": {
+    "homes": 40,
+    "clean_homes": 40,
+    "by_leak": [
+      {
+        "leak": "Dripping fittings, about 60 L a day",
+        "days": 14,
+        "found_pct": 70.0,
+        "median_delay": 4.0,
+        "leak_days_flagged_pct": 12.7
+      },
+      {
+        "leak": "Running toilet, about 120 L a day",
+        "days": 14,
+        "found_pct": 95.0,
+        "median_delay": 2.0,
+        "leak_days_flagged_pct": 66.8
+      },
+      {
+        "leak": "Running toilet, about 200 L a day",
+        "days": 14,
+        "found_pct": 100.0,
+        "median_delay": 1.0,
+        "leak_days_flagged_pct": 96.6
+      },
+      {
+        "leak": "Tank overflow, about 400 L",
+        "days": 1,
+        "found_pct": 100.0,
+        "median_delay": 1.0,
+        "leak_days_flagged_pct": 100.0
+      },
+      {
+        "leak": "Tank overflow, about 900 L",
+        "days": 1,
+        "found_pct": 100.0,
+        "median_delay": 1.0,
+        "leak_days_flagged_pct": 100.0
+      }
+    ],
+    "false_per_100": 1.27,
+    "false_per_100_by_check": {
+      "Combined rule": 1.27,
+      "Rolling average and deviation": 5.03,
+      "Interquartile range": 3.77,
+      "Isolation Forest": 1.11,
+      "Seven-day average": 0.0
+    },
+    "real_flat": {
+      "trials": 60,
+      "found_pct": 100.0,
+      "days_flagged_without_injection": 17,
+      "days_judged": 317
+    }
+  },
+  "forecast_summary": [
+    {
+      "dataset": "Family of four (synthetic)",
+      "method": "Gradient Boosting",
+      "test_days": 66,
+      "MAE": 47.9,
+      "RMSE": 74.7,
+      "WAPE": 12.1,
+      "best_simple": 52.1
+    },
+    {
+      "dataset": "One-person flat (real)",
+      "method": "Random Forest",
+      "test_days": 69,
+      "MAE": 47.6,
+      "RMSE": 60.3,
+      "WAPE": 51.2,
+      "best_simple": 39.3
+    }
+  ],
+  "forecast_tables": {
+    "synthetic": [
+      {
+        "Method": "Historical average",
+        "Validation MAE": 69.72,
+        "MAE": 70.44,
+        "RMSE": 88.72,
+        "WAPE": 17.82,
+        "MAPE": 18.73,
+        "Chosen": false
+      },
+      {
+        "Method": "Moving average (7 days)",
+        "Validation MAE": 66.24,
+        "MAE": 69.28,
+        "RMSE": 95.28,
+        "WAPE": 17.53,
+        "MAPE": 17.24,
+        "Chosen": false
+      },
+      {
+        "Method": "Moving average (28 days)",
+        "Validation MAE": 65.59,
+        "MAE": 58.87,
+        "RMSE": 81.15,
+        "WAPE": 14.9,
+        "MAPE": 14.78,
+        "Chosen": false
+      },
+      {
+        "Method": "Same weekday average",
+        "Validation MAE": 57.65,
+        "MAE": 52.13,
+        "RMSE": 86.54,
+        "WAPE": 13.19,
+        "MAPE": 12.62,
+        "Chosen": false
+      },
+      {
+        "Method": "Linear Regression",
+        "Validation MAE": 60.58,
+        "MAE": 46.38,
+        "RMSE": 71.68,
+        "WAPE": 11.73,
+        "MAPE": 11.21,
+        "Chosen": false
+      },
+      {
+        "Method": "Random Forest",
+        "Validation MAE": 52.4,
+        "MAE": 44.76,
+        "RMSE": 72.04,
+        "WAPE": 11.33,
+        "MAPE": 10.83,
+        "Chosen": false
+      },
+      {
+        "Method": "Gradient Boosting",
+        "Validation MAE": 50.89,
+        "MAE": 47.93,
+        "RMSE": 74.72,
+        "WAPE": 12.13,
+        "MAPE": 11.78,
+        "Chosen": true
+      }
+    ],
+    "naples": [
+      {
+        "Method": "Historical average",
+        "Validation MAE": 54.78,
+        "MAE": 47.52,
+        "RMSE": 56.76,
+        "WAPE": 51.08,
+        "MAPE": null,
+        "Chosen": false
+      },
+      {
+        "Method": "Moving average (7 days)",
+        "Validation MAE": 56.14,
+        "MAE": 39.32,
+        "RMSE": 51.97,
+        "WAPE": 42.28,
+        "MAPE": null,
+        "Chosen": false
+      },
+      {
+        "Method": "Moving average (28 days)",
+        "Validation MAE": 53.18,
+        "MAE": 44.12,
+        "RMSE": 56.25,
+        "WAPE": 47.44,
+        "MAPE": null,
+        "Chosen": false
+      },
+      {
+        "Method": "Same weekday average",
+        "Validation MAE": 57.31,
+        "MAE": 46.79,
+        "RMSE": 60.73,
+        "WAPE": 50.3,
+        "MAPE": null,
+        "Chosen": false
+      },
+      {
+        "Method": "Linear Regression",
+        "Validation MAE": 51.34,
+        "MAE": 46.45,
+        "RMSE": 57.0,
+        "WAPE": 49.94,
+        "MAPE": null,
+        "Chosen": false
+      },
+      {
+        "Method": "Random Forest",
+        "Validation MAE": 50.8,
+        "MAE": 47.59,
+        "RMSE": 60.27,
+        "WAPE": 51.16,
+        "MAPE": null,
+        "Chosen": true
+      },
+      {
+        "Method": "Gradient Boosting",
+        "Validation MAE": 50.94,
+        "MAE": 46.35,
+        "RMSE": 59.11,
+        "WAPE": 49.83,
+        "MAPE": null,
+        "Chosen": false
+      }
+    ]
+  },
+  "forecast_across_synthetic_homes": {
+    "homes": 40,
+    "mean_wape": {
+      "Historical average": 12.49,
+      "Moving average (7 days)": 11.6,
+      "Moving average (28 days)": 11.83,
+      "Same weekday average": 6.83,
+      "Linear Regression": 7.36,
+      "Random Forest": 9.25,
+      "Gradient Boosting": 8.71,
+      "Chosen by the app": 7.24
+    },
+    "times_chosen": {
+      "Same weekday average": 24,
+      "Gradient Boosting": 6,
+      "Random Forest": 5,
+      "Linear Regression": 5
+    }
+  }
+}
