@@ -6,7 +6,7 @@
 
 Created by **Meenakshi Singanamala**
 
-**Live app:** being deployed
+**Live app:** <https://aquawatch-a62q.onrender.com> (free hosting, so the first visit can take about a minute)
 
 ![AquaWatch overview](screenshots/overview.png)
 

@@ -1,5 +1,7 @@
 # Deployment
 
+**Live address:** <https://aquawatch-a62q.onrender.com>
+
 The app runs on [Render](https://render.com) as a free web service, set up as described in `render.yaml`. Every push to `main` deploys again.
 
 | Setting | Value |
@@ -21,6 +23,8 @@ The app runs on [Render](https://render.com) as a free web service, set up as de
 It also runs on Streamlit Community Cloud without changes: choose the repository and `app.py`.
 
 ## Check a deployment
+
+The *Live app check* workflow in GitHub Actions walks through the public site: it adds a record, uploads a CSV and opens every page. The same check from a terminal:
 
 ```bash
 python scripts/browser_check.py https://your-address --no-screenshots
