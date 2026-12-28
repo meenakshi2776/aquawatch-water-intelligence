@@ -10,26 +10,31 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
-from sklearn.linear_model import LinearRegression
 
 from .consumption_tracker import daily_series
 
 HORIZON = 7
 MIN_FOR_BASELINE = 7
 MIN_FOR_ML = 90
-MIN_GAIN = 0.02  # a trained model must beat the best simple method by 2% to be used
+MIN_GAIN = 0.02  # another method must beat the default by at least 2%, and by more than luck
 
 BASELINES = {
     "Historical average": "mean_all",
     "Moving average (7 days)": "mean_7",
     "Moving average (28 days)": "mean_28",
     "Same weekday average": "weekday_mean",
+    "Combined average": "combined",
 }
+DEFAULT = "Combined average"  # the mean of the 28-day and same-weekday averages
+BLEND = "Averages and models blended"
 FEATURES = ["last", "mean_7", "mean_28", "std_28", "weekday_mean", "horizon", "dow_sin", "dow_cos", "weekend"]
 
 
 def _models() -> dict:
+    # Loaded on first use, so the site starts faster.
+    from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+    from sklearn.linear_model import LinearRegression
+
     return {
         "Linear Regression": LinearRegression(),
         "Random Forest": RandomForestRegressor(n_estimators=150, min_samples_leaf=8, max_features=0.6,
@@ -68,6 +73,7 @@ def build_rows(series: pd.Series, horizon: int = HORIZON) -> pd.DataFrame:
         blocks.append(block)
     rows = pd.concat(blocks, ignore_index=True)
     rows["weekday_mean"] = rows["weekday_mean"].fillna(rows["mean_28"])
+    rows["combined"] = (rows["mean_28"] + rows["weekday_mean"]) / 2
     day = rows["date"].dt.dayofweek
     rows["dow_sin"], rows["dow_cos"] = np.sin(2 * np.pi * day / 7), np.cos(2 * np.pi * day / 7)
     rows["weekend"] = (day >= 5).astype(float)
@@ -86,7 +92,12 @@ def metrics(actual: np.ndarray, predicted: np.ndarray) -> dict:
 
 
 def _predict(name: str, model, rows: pd.DataFrame) -> np.ndarray:
-    values = rows[BASELINES[name]] if name in BASELINES else model.predict(rows[FEATURES])
+    if name in BASELINES:
+        values = rows[BASELINES[name]]
+    elif name == BLEND:
+        values = np.mean([rows["combined"], rows["combined"], *(m.predict(rows[FEATURES]) for m in model)], axis=0)
+    else:
+        values = model.predict(rows[FEATURES])
     return np.clip(np.asarray(values, float), 0, None)
 
 
@@ -94,6 +105,7 @@ def _fit(train: pd.DataFrame) -> dict:
     fitted: dict = dict.fromkeys(BASELINES)
     for name, model in _models().items():
         fitted[name] = model.fit(train[FEATURES], train["target"])
+    fitted[BLEND] = [fitted["Linear Regression"], fitted["Gradient Boosting"]]
     return fitted
 
 
@@ -108,6 +120,21 @@ class Evaluation:
     test_start: pd.Timestamp
     test_end: pd.Timestamp
     trained_models_used: bool
+
+
+def _clearly_better(rows: pd.DataFrame, model: np.ndarray, simple: np.ndarray) -> bool:
+    """True when the model's advantage is larger than week-to-week luck.
+
+    Errors are averaged by target week, because forecasts for the same days are not
+    independent, and the mean gain must exceed one standard error.
+    """
+    actual = rows["target"].to_numpy()
+    gain = pd.Series(np.abs(actual - simple) - np.abs(actual - model))
+    weekly = gain.groupby(((rows["date"] - rows["date"].min()).dt.days // 7).to_numpy()).mean()
+    if len(weekly) < 3:
+        return False
+    enough = gain.mean() >= MIN_GAIN * np.abs(actual - simple).mean()
+    return bool(enough and weekly.mean() > weekly.std(ddof=1) / np.sqrt(len(weekly)))
 
 
 def evaluate(series: pd.Series) -> Evaluation | None:
@@ -132,11 +159,11 @@ def evaluate(series: pd.Series) -> Evaluation | None:
         fitted = _fit(known[known["date"] < cutoff]) if use_ml else dict.fromkeys(BASELINES)
         return {name: _predict(name, model, part) for name, model in fitted.items()}
 
-    val_scores = {n: metrics(val["target"], p) for n, p in scored(val_start, val).items()}
-    simple = min(BASELINES, key=lambda n: val_scores[n]["MAE"])
+    val_pred = scored(val_start, val)
+    val_scores = {n: metrics(val["target"], p) for n, p in val_pred.items()}
     best = min(val_scores, key=lambda n: val_scores[n]["MAE"])
-    if best not in BASELINES and val_scores[best]["MAE"] > (1 - MIN_GAIN) * val_scores[simple]["MAE"]:
-        best = simple
+    if best != DEFAULT and not _clearly_better(val, val_pred[best], val_pred[DEFAULT]):
+        best = DEFAULT
 
     test_pred = scored(test_start, test)
     table = pd.DataFrame([
@@ -188,15 +215,16 @@ def forecast(records: pd.DataFrame) -> Forecast | None:
     else:
         method = result.best
         known = rows.dropna(subset=["target"])
-        model = None if method in BASELINES else _models()[method].fit(known[FEATURES], known["target"])
+        model = None if method in BASELINES else _fit(known)[method]
         values = _predict(method, model, future)
         spread = float(np.quantile(result.abs_errors, 0.8))
         if result.trained_models_used:
-            note = (f"{method} was chosen because it had the lowest error on an earlier part of your history. "
-                    "Its accuracy below comes from later days it had not seen.")
+            why = ("no other method was clearly better on an earlier part of your history" if method == DEFAULT
+                   else "it was clearly better on an earlier part of your history")
+            note = f"{method} is used because {why}. Its accuracy below comes from later days it had not seen."
         else:
             note = (f"You have {count} days of records. Trained models need {MIN_FOR_ML}, so only simple averages were "
-                    f"compared. {method} was the most accurate on an earlier part of your history.")
+                    f"compared. The one used here is the {method[0].lower() + method[1:]}.")
     days = pd.DataFrame({"date": future["date"].to_numpy(), "litres": values})
     days["low"], days["high"] = np.clip(values - spread, 0, None), values + spread
     return Forecast(method, days, note, result)

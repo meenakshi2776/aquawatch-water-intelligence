@@ -4,7 +4,7 @@ import pytest
 
 from src.consumption_tracker import daily_series
 from src.data_loader import load_sample
-from src.forecasting import FEATURES, build_rows, estimate_month, evaluate, forecast, metrics
+from src.forecasting import BASELINES, FEATURES, _clearly_better, build_rows, estimate_month, evaluate, forecast, metrics
 
 
 def test_metrics():
@@ -37,7 +37,17 @@ def test_amount_of_history_decides_the_method(make_records):
     short = forecast(make_records(rng.normal(400, 20, 15)))
     assert short.evaluation is None and "average" in short.note
     middle = forecast(make_records(rng.normal(400, 20, 50)))
-    assert not middle.evaluation.trained_models_used and len(middle.evaluation.table) == 4
+    assert not middle.evaluation.trained_models_used and len(middle.evaluation.table) == len(BASELINES)
+
+
+def test_a_method_must_win_by_more_than_luck():
+    dates = pd.date_range("2026-01-01", periods=70)
+    rows = pd.DataFrame({"date": dates, "target": 400.0})
+    simple = np.full(70, 440.0)
+    lucky = np.where(np.arange(70) < 7, 400.0, 441.0)  # one very good week, slightly worse otherwise
+    steady = np.full(70, 420.0)
+    assert not _clearly_better(rows, lucky, simple)
+    assert _clearly_better(rows, steady, simple)
 
 
 def test_forecast_shape_and_level(make_records):
