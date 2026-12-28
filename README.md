@@ -6,7 +6,9 @@
 
 Created by **Meenakshi Singanamala**
 
-**Live app:** <https://aquawatch-a62q.onrender.com> (free hosting, so the first visit can take about a minute)
+**Live app:** <https://aquawatch-water-intelligence.streamlit.app>
+
+**Second address:** <https://aquawatch-a62q.onrender.com> (Render, may take a minute to wake up)
 
 ![AquaWatch overview](screenshots/overview.png)
 
@@ -199,10 +201,10 @@ There are no accounts. Records are saved in your own browser and are never writt
 - Daily totals cannot tell a leak from guests or cleaning, and barely show small leaks. Use the overnight meter test for those.
 - No test used leaks confirmed by a plumber.
 - The real test homes are in Europe. Indian homes with overhead tanks and intermittent supply may behave differently.
-- Saved records stay in one browser on one device. Clearing browser data erases them, so download a copy now and then.
+- Saved records stay in one browser on one device, separately for each address. Clearing browser data erases them, so download a copy now and then.
 - Forecasts assume habits stay the same and do not use weather or holidays.
 - Bill estimates leave out taxes, arrears and minimum charges unless you add them.
-- The free server sleeps when idle, so the first visit can take a minute.
+- Both free servers sleep when idle: Streamlit after 12 hours, Render after 15 minutes. The first visit then takes longer.
 
 ## Possible next steps
 

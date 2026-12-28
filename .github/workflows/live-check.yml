@@ -27,6 +27,18 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install playwright
+      - name: Open the address that visitors use
+        if: matrix.host == 'Streamlit'
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import expect, sync_playwright
+          with sync_playwright() as p:
+              page = p.chromium.launch(channel="chrome").new_page()
+              page.goto("https://aquawatch-water-intelligence.streamlit.app/")
+              app = page.frame_locator("iframe[title=streamlitApp]")
+              expect(app.get_by_role("heading", name="Know where your water goes")).to_be_visible(timeout=120_000)
+              print("ok  plain address opens")
+          PY
       - name: Wait for the Render app to wake up
         if: matrix.host == 'Render'
         run: curl --fail --silent --show-error --retry 20 --retry-delay 10 --retry-all-errors "${{ matrix.url }}/_stcore/health"

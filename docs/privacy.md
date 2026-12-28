@@ -6,7 +6,7 @@
 - *Remove all records* also erases the saved copy. Example data is never saved.
 - Results are kept in the same session, not in a cache shared between visitors.
 - Streamlit's usage statistics are turned off, and the typeface is served by the app itself.
-- The site runs on Render, which handles network traffic under its own privacy policy.
+- The two public copies run on Streamlit Community Cloud and Render, which handle network traffic under their own privacy policies.
 - When run locally with `AQUAWATCH_DB_PATH` set, records are saved to that file on your computer. Database files and `data/personal/` are excluded from Git.
 
 Water records can reveal when a home is empty, so treat downloaded files with care.
