@@ -1,5 +1,5 @@
 name: Live app check
-# Walks through the public app in a real browser: adds a record, uploads a CSV and opens every page.
+# Walks through both public addresses in a real browser: adds a record, uploads a CSV and opens every page.
 on:
   workflow_dispatch:
   push:
@@ -11,14 +11,23 @@ jobs:
   walkthrough:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      APP_URL: https://aquawatch-a62q.onrender.com
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: Streamlit
+            # Community Cloud shows the app inside a frame; this path is the app itself.
+            url: https://aquawatch-water-intelligence.streamlit.app/~/+/
+          - host: Render
+            url: https://aquawatch-a62q.onrender.com
+    name: ${{ matrix.host }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install playwright
-      - name: Wait for the app to wake up
-        run: curl --fail --silent --show-error --retry 20 --retry-delay 10 --retry-all-errors "$APP_URL/_stcore/health"
-      - run: python scripts/browser_check.py "$APP_URL" --no-screenshots
+      - name: Wait for the Render app to wake up
+        if: matrix.host == 'Render'
+        run: curl --fail --silent --show-error --retry 20 --retry-delay 10 --retry-all-errors "${{ matrix.url }}/_stcore/health"
+      - run: python scripts/browser_check.py "${{ matrix.url }}" --no-screenshots
