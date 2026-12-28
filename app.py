@@ -11,7 +11,7 @@ import streamlit as st
 from src.data_loader import records_to_csv, storage_path
 from src.data_validation import empty_records
 from src.utils import AUTHOR, FULL_NAME, REPO_URL, TAGLINE
-from views import about, advice, bill, forecast, household, importer, overview, records, state, unusual
+from views import about, advice, bill, device, forecast, household, importer, overview, records, state, unusual
 
 LOGO = str(Path(__file__).parent / "static" / "logo.svg")
 
@@ -44,12 +44,13 @@ page = st.navigation({
 
 @st.dialog("Remove all records?")
 def confirm_clear() -> None:
-    st.write("This removes every record from this session. Download a copy first if you want to keep them.")
+    st.write("This removes every record, including the copy saved on this device. Download a copy first if you want to keep them.")
     if st.button("Remove all records", type="primary"):
         state.set_records(empty_records())
         st.rerun()
 
 
+device.sync()
 page.run()
 
 with st.sidebar:
@@ -63,10 +64,14 @@ with st.sidebar:
             if st.button("Remove all records", icon=":material/delete:", width="stretch", key="clear"):
                 confirm_clear()
         elif st.button("Close the example", width="stretch", key="close_example"):
-            state.set_records(empty_records())
+            state.close_sample()
             st.rerun()
     if storage_path():
         st.caption("Your records are saved on this computer.")
     else:
-        st.caption("Records stay in this browser session only. Download them before you close or refresh the page.")
+        st.toggle("Remember my records on this device", key="remember",
+                  help="Saves them in this browser only, never on the server. Turn this off on a shared computer. "
+                       "Turning it off also erases what was saved.")
+        if not st.session_state.remember:
+            st.caption("Records are lost when you close or refresh the page.")
     st.caption(f"{TAGLINE}  \nCreated by {AUTHOR}")

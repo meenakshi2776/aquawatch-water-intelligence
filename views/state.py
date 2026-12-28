@@ -40,9 +40,10 @@ def init() -> None:
     if "records" not in ss:
         path = storage_path()
         ss.records = load_saved(path) if path else empty_records()
-        ss.version, ss.sample, ss.memo = 0, None, {}
+        ss.version, ss.sample, ss.memo, ss.own = 0, None, {}, empty_records()
         ss.tariff, ss.household, ss.rates = None, Household(), UseRates()
         ss.household_saved = False
+        ss.sensitivity = "Balanced"
 
 
 def today() -> dt.date:
@@ -68,11 +69,16 @@ def set_records(new: pd.DataFrame, sample: str | None = None) -> None:
 
 def own_records() -> pd.DataFrame:
     """Records to add to: example data is never mixed with the visitor's own."""
-    return empty_records() if st.session_state.sample else records()
+    return st.session_state.own if st.session_state.sample else records()
 
 
 def open_sample(key: str) -> None:
+    st.session_state.own = own_records()
     set_records(load_sample(key), sample=key)
+
+
+def close_sample() -> None:
+    set_records(st.session_state.own)
 
 
 def _memo(name: str, compute: Callable[[], object]) -> object:
@@ -83,11 +89,15 @@ def _memo(name: str, compute: Callable[[], object]) -> object:
 
 
 def analysis() -> pd.DataFrame:
-    return _memo("analysis", lambda: anomaly_detection.analyse(records()))
+    return _memo("analysis", lambda: anomaly_detection.analyse(records(), settings()))
+
+
+def settings() -> anomaly_detection.DetectorSettings:
+    return anomaly_detection.SENSITIVITY[st.session_state.sensitivity]
 
 
 def alerts() -> pd.DataFrame:
-    return _memo("alerts", lambda: anomaly_detection.detect_anomalies(records()))
+    return _memo("alerts", lambda: anomaly_detection.detect_anomalies(records(), settings()))
 
 
 def forecast() -> forecasting.Forecast | None:
@@ -108,8 +118,9 @@ def flash(message: str) -> None:
 def page_header(title: str, intro: str) -> None:
     st.title(title)
     st.markdown(intro)
+    place = st.container()  # always present, so the page below keeps its tabs when the message goes away
     if message := st.session_state.pop("flash", None):
-        st.success(message)
+        place.success(message)
     if key := st.session_state.sample:
         st.info(f"You are looking at example data: **{SAMPLES[key]['label']}**. {SAMPLES[key]['about']}")
 

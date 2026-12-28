@@ -121,3 +121,32 @@ def test_local_storage_keeps_records(tmp_path, monkeypatch):
 def test_samples_are_labelled():
     assert set(load_sample("synthetic")["notes"]) == {"Synthetic"}
     assert empty_records().empty
+
+
+def test_example_does_not_replace_own_records():
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    app.session_state.records = load_sample("synthetic").head(3)
+    app.run()
+    app.session_state.own = app.session_state.records
+    app.session_state.records, app.session_state.sample = load_sample("naples"), "naples"
+    app.run()
+    app.button(key="close_example").click().run()
+    assert len(app.session_state.records) == 3 and app.session_state.sample is None and not app.exception
+
+
+def test_overnight_meter_test_form():
+    app = open_page("unusual")
+    app.number_input(key="test_first").set_value(100.0)
+    app.number_input(key="test_second").set_value(100.014)
+    button(app, "Check the result").click().run()
+    assert "2.0 L an hour" in app.warning[-1].value
+
+
+def test_marking_a_warning_in_the_app():
+    app = open_page("unusual", "state.set_records(load_sample('synthetic'))")
+    before = len(app.session_state.memo["alerts"])
+    radio = next(r for r in app.radio if r.key.startswith("check_"))
+    radio.set_value("Not a leak").run()
+    assert not app.exception
+    assert app.session_state.records["leak_check"].eq("Not a leak").sum() >= 1
+    assert len(app.session_state.memo["alerts"]) < before

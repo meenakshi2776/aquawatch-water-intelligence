@@ -162,7 +162,7 @@ def _history() -> None:
 
 def render() -> None:
     state.page_header("My records", "Add what you used each day, correct mistakes, and look back over time.")
-    add, edit, history = st.tabs(["Add", "Edit or delete", "History"])
+    add, edit, history = st.tabs(["Add", "Edit or delete", "History"], key="records_tabs")
     with add:
         _add()
     with edit:
