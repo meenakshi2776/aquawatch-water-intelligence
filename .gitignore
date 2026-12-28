@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+.pytest_cache/
+.ipynb_checkpoints/
+*.db
+*.sqlite3
+data/raw/
+data/personal/
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,38 @@
+[server]
+headless = true
+enableStaticServing = true
+maxUploadSize = 5
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1b6ca8"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#edf2f4"
+textColor = "#16323d"
+borderColor = "#c9d5da"
+baseRadius = "3px"
+font = "Sofia Sans, sans-serif"
+headingFont = "Sofia Sans, sans-serif"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Sofia Sans"
+url = "app/static/SofiaSans.woff2"
+style = "normal"
+weight = "200 900"
+
+[[theme.fontFaces]]
+family = "Sofia Sans Condensed"
+url = "app/static/SofiaSansCondensed.woff2"
+style = "normal"
+weight = "200 900"
+
+[theme.sidebar]
+backgroundColor = "#edf2f4"
+secondaryBackgroundColor = "#ffffff"
