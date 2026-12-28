@@ -2,7 +2,7 @@
 
 **Live address:** <https://aquawatch-a62q.onrender.com>
 
-The app runs on [Render](https://render.com) as a free web service, set up as described in `render.yaml`. Every push to `main` deploys again.
+The app runs on [Render](https://render.com) as a free web service, with the settings in `render.yaml`. Pushes deploy automatically only if the Render GitHub app has access to the repository. Otherwise choose Manual Deploy, then Deploy latest commit, in the Render dashboard.
 
 | Setting | Value |
 |---|---|
