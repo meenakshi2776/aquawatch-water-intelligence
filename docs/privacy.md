@@ -1,0 +1,10 @@
+# Privacy
+
+- There are no accounts, and the app asks for no name, address or meter number.
+- On the public site, records are held in the server's memory for the browser session. The app does not write them to disk, log them or send them elsewhere. They are lost when the page is refreshed or the session ends.
+- Results are kept in the same session, not in a cache shared between visitors.
+- Streamlit's usage statistics are turned off, and the typeface is served by the app itself.
+- The site runs on Render, which handles network traffic under its own privacy policy.
+- When run locally with `AQUAWATCH_DB_PATH` set, records are saved to that file on your computer. Database files and `data/personal/` are excluded from Git.
+
+Water records can reveal when a home is empty, so treat downloaded files with care.

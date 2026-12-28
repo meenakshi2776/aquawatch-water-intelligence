@@ -1,0 +1,27 @@
+# Deployment
+
+The app runs on [Render](https://render.com) as a free web service, set up as described in `render.yaml`. Every push to `main` deploys again.
+
+| Setting | Value |
+|---|---|
+| Build | `pip install -r requirements.txt` |
+| Start | `streamlit run app.py --server.port $PORT --server.address 0.0.0.0` |
+| Health check | `/_stcore/health` |
+
+**Why Render:** it reports build logs and health for each deploy, and its settings can live in the repository.
+
+**Free plan limits:** the service sleeps after about 15 minutes without visitors, and the first visit after that can take a minute. A restart ends open sessions, including any records in them.
+
+## Deploy your own copy
+
+1. Fork the repository.
+2. In Render choose New, then Blueprint, and select the fork.
+3. Do not set `AQUAWATCH_DB_PATH` on a public server. It would show one visitor's records to the next.
+
+It also runs on Streamlit Community Cloud without changes: choose the repository and `app.py`.
+
+## Check a deployment
+
+```bash
+python scripts/browser_check.py https://your-address --no-screenshots
+```
