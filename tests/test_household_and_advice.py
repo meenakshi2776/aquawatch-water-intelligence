@@ -57,4 +57,4 @@ def test_garden_advice_only_when_there_is_a_garden():
 def test_recent_warnings_lead_to_leak_advice_first():
     r = load_sample("synthetic")
     r = r[r["date"] <= "2026-09-25"]
-    assert advise(r, detect_anomalies(r))[0].title == "Do the 30-minute meter test"
+    assert advise(r, detect_anomalies(r))[0].title == "Do the overnight meter test"

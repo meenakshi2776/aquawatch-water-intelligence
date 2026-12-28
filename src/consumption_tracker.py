@@ -50,7 +50,10 @@ def update_record(records: pd.DataFrame, original: dt.date, day: dt.date, litres
     stamp = pd.Timestamp(original)
     if not records["date"].eq(stamp).any():
         raise RecordError("That record no longer exists.")
-    return add_record(records[records["date"] != stamp], day, litres, **details)
+    found = records.loc[records["date"].eq(stamp), "leak_check"].iloc[0]
+    out = add_record(records[records["date"] != stamp], day, litres, **details)
+    out.loc[out["date"].eq(pd.Timestamp(day)), "leak_check"] = found
+    return out
 
 
 def delete_records(records: pd.DataFrame, days: list[dt.date]) -> pd.DataFrame:

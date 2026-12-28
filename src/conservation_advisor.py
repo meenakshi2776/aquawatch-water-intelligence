@@ -48,8 +48,8 @@ def _from_records(records: pd.DataFrame, alerts: pd.DataFrame) -> list[Advice]:
     if len(recent):
         extra = recent["extra_litres"].sum()
         out.append(Advice(
-            "Leak prevention", "Do the 30-minute meter test",
-            "Close every tap, note the meter, and use no water for 30 minutes. If the reading changes, check toilets, "
+            "Leak prevention", "Do the overnight meter test",
+            "Note the meter at bedtime, use no water overnight, and read it again in the morning. If it moved, check toilets, "
             "the tank float valve and outdoor taps, then call a plumber.",
             f"{len(recent)} unusually high day{'s' if len(recent) > 1 else ''} in your last 30 days, "
             f"about {fmt_litres(extra)} above expected in total."))

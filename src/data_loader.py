@@ -80,6 +80,8 @@ def records_to_csv(records: pd.DataFrame) -> str:
         "property_type": records["property_type"],
         "notes": records["notes"].map(_safe_cell),
     })
+    if records["leak_check"].notna().any():
+        out["leak_check"] = records["leak_check"]
     return out.to_csv(index=False)
 
 

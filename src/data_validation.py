@@ -12,10 +12,10 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .utils import PROPERTY_TYPES, RECORD_COLUMNS, normalise_unit, to_litres
+from .utils import LEAK, NOT_A_LEAK, PROPERTY_TYPES, RECORD_COLUMNS, normalise_unit, to_litres
 
 REQUIRED = ("date", "consumption")
-OPTIONAL = ("unit", "meter_reading", "occupants", "property_type", "notes")
+OPTIONAL = ("unit", "meter_reading", "occupants", "property_type", "notes", "leak_check")
 
 DATE_FORMATS = {
     "Year-month-day (2026-03-31)": ("%Y-%m-%d", "%Y/%m/%d"),
@@ -67,6 +67,7 @@ def empty_records() -> pd.DataFrame:
         "occupants": pd.Series(dtype="float64"),
         "property_type": pd.Series(dtype="object"),
         "notes": pd.Series(dtype="object"),
+        "leak_check": pd.Series(dtype="object"),
     })
 
 
@@ -215,12 +216,19 @@ def validate_records(
                 issues.append(Issue(line, "property_type", "warning",
                                     f"'{cells['property_type']}' is not a listed property type", "Recorded as Other"))
 
+        found = None
+        if cells["leak_check"]:
+            found = next((c for c in (LEAK, NOT_A_LEAK) if c.lower() == cells["leak_check"].lower()), None)
+            if found is None:
+                issues.append(Issue(line, "leak_check", "warning", f"'{cells['leak_check']}' is not '{LEAK}' or '{NOT_A_LEAK}'",
+                                    "Row kept, this value left blank"))
+
         if result.count("error") > errors_before:
             continue
         rows.append({
             "line": line, "date": pd.Timestamp(day), "litres": litres,
             "meter_reading_kl": optional["meter_reading"], "occupants": optional["occupants"],
-            "property_type": kind, "notes": cells["notes"],
+            "property_type": kind, "notes": cells["notes"], "leak_check": found,
         })
 
     if not rows:
@@ -241,11 +249,11 @@ def validate_records(
 
 
 def _as_records(table: pd.DataFrame) -> pd.DataFrame:
-    out = table[RECORD_COLUMNS].sort_values("date").reset_index(drop=True)
+    out = table.reindex(columns=RECORD_COLUMNS).sort_values("date").reset_index(drop=True)
     out["date"] = out["date"].astype("datetime64[ns]")
     for col in ("litres", "meter_reading_kl", "occupants"):
         out[col] = out[col].astype("float64")
-    for col in ("property_type", "notes"):
+    for col in ("property_type", "notes", "leak_check"):
         out[col] = out[col].astype("object").where(out[col].notna(), None)
     return out
 

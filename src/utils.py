@@ -23,7 +23,9 @@ PROPERTY_TYPES = (
 )
 
 # Column order of the table every module works on: one row per calendar day.
-RECORD_COLUMNS = ["date", "litres", "meter_reading_kl", "occupants", "property_type", "notes"]
+RECORD_COLUMNS = ["date", "litres", "meter_reading_kl", "occupants", "property_type", "notes", "leak_check"]
+
+LEAK, NOT_A_LEAK = "Leak", "Not a leak"  # what the user found after checking a warning
 
 # Urban supply norm used by Indian planning agencies (CPHEEO / MoHUA). It is a
 # planning figure, not a limit, so the app only uses it as a reference line.
