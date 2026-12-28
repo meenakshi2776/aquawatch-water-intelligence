@@ -6,23 +6,23 @@
       {
         "leak": "Dripping fittings, about 60 L a day",
         "days": 14,
-        "found_pct": 70.0,
-        "median_delay": 4.0,
-        "leak_days_flagged_pct": 12.7
+        "found_pct": 60.0,
+        "median_delay": 2.0,
+        "leak_days_flagged_pct": 29.8
       },
       {
         "leak": "Running toilet, about 120 L a day",
         "days": 14,
-        "found_pct": 95.0,
-        "median_delay": 2.0,
-        "leak_days_flagged_pct": 66.8
+        "found_pct": 97.5,
+        "median_delay": 1.0,
+        "leak_days_flagged_pct": 78.9
       },
       {
         "leak": "Running toilet, about 200 L a day",
         "days": 14,
         "found_pct": 100.0,
         "median_delay": 1.0,
-        "leak_days_flagged_pct": 96.6
+        "leak_days_flagged_pct": 98.2
       },
       {
         "leak": "Tank overflow, about 400 L",
@@ -39,18 +39,19 @@
         "leak_days_flagged_pct": 100.0
       }
     ],
-    "false_per_100": 1.27,
+    "false_per_100": 0.33,
     "false_per_100_by_check": {
-      "Combined rule": 1.27,
-      "Rolling average and deviation": 5.03,
-      "Interquartile range": 3.77,
-      "Isolation Forest": 1.11,
-      "Seven-day average": 0.0
+      "Combined rule": 0.33,
+      "Rolling average and deviation": 0.15,
+      "Interquartile range": 0.18,
+      "Isolation Forest": 0.28,
+      "Seven-day average": 0.0,
+      "Slow rise": 0.2
     },
     "real_flat": {
       "trials": 60,
       "found_pct": 100.0,
-      "days_flagged_without_injection": 17,
+      "days_flagged_without_injection": 6,
       "days_judged": 317
     }
   },
@@ -62,15 +63,15 @@
       "MAE": 47.9,
       "RMSE": 74.7,
       "WAPE": 12.1,
-      "best_simple": 52.1
+      "best_simple": 50.9
     },
     {
       "dataset": "One-person flat (real)",
-      "method": "Random Forest",
+      "method": "Averages and models blended",
       "test_days": 69,
-      "MAE": 47.6,
-      "RMSE": 60.3,
-      "WAPE": 51.2,
+      "MAE": 44.3,
+      "RMSE": 56.3,
+      "WAPE": 47.7,
       "best_simple": 39.3
     }
   ],
@@ -113,6 +114,15 @@
         "Chosen": false
       },
       {
+        "Method": "Combined average",
+        "Validation MAE": 59.62,
+        "MAE": 50.86,
+        "RMSE": 78.29,
+        "WAPE": 12.87,
+        "MAPE": 12.54,
+        "Chosen": false
+      },
+      {
         "Method": "Linear Regression",
         "Validation MAE": 60.58,
         "MAE": 46.38,
@@ -138,6 +148,15 @@
         "WAPE": 12.13,
         "MAPE": 11.78,
         "Chosen": true
+      },
+      {
+        "Method": "Averages and models blended",
+        "Validation MAE": 51.63,
+        "MAE": 45.39,
+        "RMSE": 73.5,
+        "WAPE": 11.49,
+        "MAPE": 11.06,
+        "Chosen": false
       }
     ],
     "naples": [
@@ -178,6 +197,15 @@
         "Chosen": false
       },
       {
+        "Method": "Combined average",
+        "Validation MAE": 54.18,
+        "MAE": 44.27,
+        "RMSE": 57.51,
+        "WAPE": 47.6,
+        "MAPE": null,
+        "Chosen": false
+      },
+      {
         "Method": "Linear Regression",
         "Validation MAE": 51.34,
         "MAE": 46.45,
@@ -193,7 +221,7 @@
         "RMSE": 60.27,
         "WAPE": 51.16,
         "MAPE": null,
-        "Chosen": true
+        "Chosen": false
       },
       {
         "Method": "Gradient Boosting",
@@ -203,26 +231,38 @@
         "WAPE": 49.83,
         "MAPE": null,
         "Chosen": false
+      },
+      {
+        "Method": "Averages and models blended",
+        "Validation MAE": 50.54,
+        "MAE": 44.34,
+        "RMSE": 56.25,
+        "WAPE": 47.67,
+        "MAPE": null,
+        "Chosen": true
       }
     ]
   },
   "forecast_across_synthetic_homes": {
     "homes": 40,
     "mean_wape": {
-      "Historical average": 12.49,
-      "Moving average (7 days)": 11.6,
-      "Moving average (28 days)": 11.83,
-      "Same weekday average": 6.83,
-      "Linear Regression": 7.36,
-      "Random Forest": 9.25,
-      "Gradient Boosting": 8.71,
-      "Chosen by the app": 7.24
+      "Historical average": 12.25,
+      "Moving average (7 days)": 11.43,
+      "Moving average (28 days)": 11.81,
+      "Same weekday average": 7.13,
+      "Combined average": 8.41,
+      "Linear Regression": 8.12,
+      "Random Forest": 9.65,
+      "Gradient Boosting": 9.09,
+      "Averages and models blended": 7.99,
+      "Chosen by the app": 7.97
     },
     "times_chosen": {
-      "Same weekday average": 24,
-      "Gradient Boosting": 6,
-      "Random Forest": 5,
-      "Linear Regression": 5
+      "Random Forest": 12,
+      "Same weekday average": 16,
+      "Linear Regression": 3,
+      "Combined average": 7,
+      "Gradient Boosting": 2
     }
   }
 }

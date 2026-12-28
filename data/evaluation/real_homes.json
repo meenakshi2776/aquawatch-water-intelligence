@@ -1,0 +1,121 @@
+{
+  "labelled_leaks": {
+    "by_size": [
+      {
+        "size": "No leak",
+        "days": 13935,
+        "never_stopped_pct": 0.3,
+        "with_drip_check_pct": 1.0
+      },
+      {
+        "size": "Small, up to 1 L an hour",
+        "days": 1796,
+        "never_stopped_pct": 19.3,
+        "with_drip_check_pct": 34.4
+      },
+      {
+        "size": "Medium, 1 to 10 L an hour",
+        "days": 2760,
+        "never_stopped_pct": 95.8,
+        "with_drip_check_pct": 98.9
+      },
+      {
+        "size": "Large, 10 L an hour or more",
+        "days": 313,
+        "never_stopped_pct": 100.0,
+        "with_drip_check_pct": 100.0
+      }
+    ],
+    "precision_never_stopped_pct": 98.6,
+    "precision_with_drip_pct": 96.2
+  },
+  "daily": {
+    "homes": 33,
+    "median_litres_a_day": 259,
+    "warnings": {
+      "Fewer warnings": {
+        "warnings_per_100_days": 4.1,
+        "found_pct": {
+          "60 L a day for 14 days": 45,
+          "120 L a day for 14 days": 82,
+          "200 L a day for 14 days": 73,
+          "400 L in one day": 64
+        },
+        "warned_anyway_pct": {
+          "60 L a day for 14 days": 24,
+          "120 L a day for 14 days": 21,
+          "200 L a day for 14 days": 9,
+          "400 L in one day": 0
+        }
+      },
+      "Balanced": {
+        "warnings_per_100_days": 4.7,
+        "found_pct": {
+          "60 L a day for 14 days": 58,
+          "120 L a day for 14 days": 94,
+          "200 L a day for 14 days": 82,
+          "400 L in one day": 82
+        },
+        "warned_anyway_pct": {
+          "60 L a day for 14 days": 36,
+          "120 L a day for 14 days": 27,
+          "200 L a day for 14 days": 15,
+          "400 L in one day": 0
+        }
+      },
+      "More warnings": {
+        "warnings_per_100_days": 8.5,
+        "found_pct": {
+          "60 L a day for 14 days": 88,
+          "120 L a day for 14 days": 97,
+          "200 L a day for 14 days": 100,
+          "400 L in one day": 91
+        },
+        "warned_anyway_pct": {
+          "60 L a day for 14 days": 61,
+          "120 L a day for 14 days": 48,
+          "200 L a day for 14 days": 39,
+          "400 L in one day": 9
+        }
+      }
+    },
+    "forecast": {
+      "mean_wape": {
+        "Historical average": 41.8,
+        "Moving average (7 days)": 40.5,
+        "Moving average (28 days)": 40.1,
+        "Same weekday average": 40.8,
+        "Combined average": 39.1,
+        "Linear Regression": 38.2,
+        "Random Forest": 41.6,
+        "Gradient Boosting": 41.2,
+        "Averages and models blended": 37.6,
+        "Chosen by the app": 37.9
+      },
+      "mean_mae": {
+        "Historical average": 95.9,
+        "Moving average (7 days)": 95.3,
+        "Moving average (28 days)": 93.0,
+        "Same weekday average": 95.6,
+        "Combined average": 91.3,
+        "Linear Regression": 89.1,
+        "Random Forest": 94.7,
+        "Gradient Boosting": 94.8,
+        "Averages and models blended": 87.3,
+        "Chosen by the app": 89.3
+      },
+      "weekly_total_error_pct": 19.7,
+      "weekly_total_homes": 32,
+      "times_chosen": {
+        "Combined average": 17,
+        "Averages and models blended": 5,
+        "Same weekday average": 1,
+        "Moving average (7 days)": 3,
+        "Historical average": 1,
+        "Linear Regression": 3,
+        "Random Forest": 1,
+        "Gradient Boosting": 2
+      }
+    }
+  }
+}

@@ -56,6 +56,24 @@ def build_weusedto(raw_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     return daily.round(3), hourly.round(3).to_frame("litres")
 
 
+def read_daiad(path: Path) -> dict[str, pd.Series]:
+    """DAIAD trial A: daily litres for each home, from hourly meter readings.
+
+    A day is kept only when at least 20 readings arrived, so its total is complete.
+    """
+    raw = pd.read_csv(path, sep=";")
+    raw["when"] = pd.to_datetime(raw["datetime"], format="%d/%m/%Y %H:%M:%S")
+    homes = {}
+    for key, home in raw.groupby("user.key"):
+        home = home.sort_values("when")
+        day = home["when"].dt.normalize()
+        used = home["meter.reading"].diff().where(home["when"].diff() <= pd.Timedelta(hours=6))
+        total = used.groupby(day).sum(min_count=20)
+        total[used.groupby(day).min() < 0] = np.nan  # the meter was reset or replaced
+        homes[key] = total.asfreq("D").rename("litres")
+    return homes
+
+
 # --- synthetic household ---------------------------------------------------
 
 LEAK_EVENTS = (

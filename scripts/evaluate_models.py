@@ -19,7 +19,7 @@ from src.data_loader import load_sample  # noqa: E402
 from src.forecasting import BASELINES, evaluate  # noqa: E402
 from src.preprocessing import synthetic_household  # noqa: E402
 
-HOMES = range(1000, 1040)  # the sample home uses seed 7 and is not in this set
+HOMES = range(2000, 2040)  # not used while the methods were being adjusted
 LEAKS = {
     "Dripping fittings, about 60 L a day": (14, 60),
     "Running toilet, about 120 L a day": (14, 120),
@@ -36,7 +36,7 @@ def home(seed: int, leak: tuple | None = None, start: int = 0) -> pd.DataFrame:
 
 def false_rates() -> dict:
     """Clean homes: flags per 100 judged days, for the full rule and each check alone."""
-    names = ("Rolling average and deviation", "Interquartile range", "Isolation Forest", "Seven-day average")
+    names = ("Rolling average and deviation", "Interquartile range", "Isolation Forest", "Seven-day average", "Slow rise")
     totals, judged = dict.fromkeys(("Combined rule", *names), 0), 0
     for seed in HOMES:
         clean = home(seed)
@@ -45,7 +45,7 @@ def false_rates() -> dict:
         totals["Combined rule"] += int(full["flagged"].sum())
         single = analyse(clean, DetectorSettings(votes_needed=1))
         for name in names:
-            source = full if name == "Seven-day average" else single
+            source = full if name in ("Seven-day average", "Slow rise") else single
             totals[name] += int(source["methods"].map(lambda m: name in m).sum())
     return {k: 100 * v / judged for k, v in totals.items()}
 
