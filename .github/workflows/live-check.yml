@@ -1,0 +1,24 @@
+name: Live app check
+# Walks through the public app in a real browser: adds a record, uploads a CSV and opens every page.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/live-check.yml, scripts/browser_check.py]
+permissions:
+  contents: read
+jobs:
+  walkthrough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_URL: https://aquawatch-a62q.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install playwright
+      - name: Wait for the app to wake up
+        run: curl --fail --silent --show-error --retry 20 --retry-delay 10 --retry-all-errors "$APP_URL/_stcore/health"
+      - run: python scripts/browser_check.py "$APP_URL" --no-screenshots
