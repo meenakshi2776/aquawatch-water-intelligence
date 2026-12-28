@@ -20,7 +20,7 @@ flowchart LR
 
 ## The record table
 
-Every module works on one table with one row per calendar day: `date`, `litres`, `meter_reading_kl`, `occupants`, `property_type`, `notes`. Units are converted once, on the way in.
+Every module works on one table with one row per calendar day: `date`, `litres`, `meter_reading_kl`, `occupants`, `property_type`, `notes`, `leak_check`. Units are converted once, on the way in.
 
 ## Modules
 
@@ -35,11 +35,14 @@ Every module works on one table with one row per calendar day: `date`, `litres`,
 | `src/billing.py` | Flat and slab tariffs |
 | `src/household_estimator.py` | Water needs from habits |
 | `src/conservation_advisor.py` | Advice with the evidence behind it |
+| `src/meter_test.py` | Overnight meter test |
+| `src/backup.py` | Packs records and settings for the browser copy, and checks them on return |
 | `src/visualizations.py` | Plotly charts and the meter register |
 | `views/state.py` | Session state and shared page elements |
+| `views/device.py` | Saves to and loads from the visitor's browser |
 
 ## Decisions
 
-- **Session storage by default.** The public site has no accounts, so storing records on the server would mix or expose them. Setting `AQUAWATCH_DB_PATH` turns on SQLite for one person on their own computer.
+- **Records live in the visitor's browser.** The public site has no accounts, so storing records on the server would mix or expose them. The saved text goes through the same checks as an upload when it comes back. Setting `AQUAWATCH_DB_PATH` turns on SQLite for one person on their own computer.
 - **No shared cache for results.** `st.cache_data` is shared by all visitors, so results are kept in the visitor's session instead.
 - **Models are trained on request.** Every home is different and training takes about a second, so there is no saved model file.

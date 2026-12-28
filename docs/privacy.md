@@ -1,7 +1,9 @@
 # Privacy
 
 - There are no accounts, and the app asks for no name, address or meter number.
-- On the public site, records are held in the server's memory for the browser session. The app does not write them to disk, log them or send them elsewhere. They are lost when the page is refreshed or the session ends.
+- On the public site, records are saved in the visitor's own browser (localStorage), together with the tariff and household answers. The browser sends them to the server when the page opens, and the server holds them in memory while the page is in use. The app does not write them to disk on the server, log them or send them elsewhere.
+- *Remember my records on this device* in the sidebar turns this off and erases the saved copy. The choice is remembered. Turn it off on a shared computer, because anyone using the same browser profile can see the records.
+- *Remove all records* also erases the saved copy. Example data is never saved.
 - Results are kept in the same session, not in a cache shared between visitors.
 - Streamlit's usage statistics are turned off, and the typeface is served by the app itself.
 - The site runs on Render, which handles network traffic under its own privacy policy.

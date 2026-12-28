@@ -12,7 +12,9 @@ The app runs on [Render](https://render.com) as a free web service, with the set
 
 **Why Render:** it reports build logs and health for each deploy, and its settings can live in the repository.
 
-**Free plan limits:** the service sleeps after about 15 minutes without visitors, and the first visit after that can take a minute. A restart ends open sessions, including any records in them.
+**Free plan limits:** the service sleeps after about 15 minutes without visitors, and the first visit after that can take a minute. A restart ends open sessions, but records saved in the visitor's browser come back.
+
+**Keeping it awake:** a paid Render instance does not sleep. Pinging a free one around the clock would use about 744 of the 750 free hours that all services in the workspace share each month, so the others would be suspended. Opening the app a minute before a demonstration costs nothing.
 
 ## Deploy your own copy
 
